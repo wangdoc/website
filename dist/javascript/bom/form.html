@@ -18,7 +18,7 @@
 <span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/x-www-form-urlencoded
 <span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>74
 
-<span class="language-dts">user_<span class="hljs-attr">name</span><span class="hljs-operator">=</span>张三<span class="hljs-variable">&amp;user_passwd</span>=<span class="hljs-number">123</span><span class="hljs-variable">&amp;submit_button</span>=提交
+<span class="language-freedesktop"><span class="hljs-attr">user_name</span><span class="hljs-operator">=</span>张三&amp;user_passwd<span class="hljs-operator">=</span>123&amp;submit_button<span class="hljs-operator">=</span>提交
 </span></code></pre><p>注意，实际提交的时候，只要键值不是 URL 的合法字符（比如汉字“张三”和“提交”），浏览器会自动对其进行编码。</p><p>点击<code>submit</code>控件，就可以提交表单。</p><pre class="hljs"><code><span class="hljs-tag">&lt;<span class="hljs-name">form</span>&gt;</span>
   <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;提交&quot;</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>

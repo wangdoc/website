@@ -152,9 +152,9 @@ input.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">fu
   <span class="hljs-variable language_">this</span>.<span class="hljs-property">value</span> = <span class="hljs-variable language_">this</span>.<span class="hljs-property">value</span>.<span class="hljs-title function_">toUpperCase</span>();
 }
 </code></pre><p>上面代码想在用户每次输入文本后，立即将字符转为大写。但是实际上，它只能将本次输入前的字符转为大写，因为浏览器此时还没接收到新的文本，所以<code>this.value</code>取不到最新输入的那个字符。只有用<code>setTimeout</code>改写，上面的代码才能发挥作用。</p><pre class="hljs"><code><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;input-box&#x27;</span>).<span class="hljs-property">onkeypress</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
-  <span class="hljs-keyword">var</span> self = <span class="hljs-variable language_">this</span>;
+  <span class="hljs-keyword">var</span> <span class="hljs-variable language_">self</span> = <span class="hljs-variable language_">this</span>;
   <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
-    self.<span class="hljs-property">value</span> = self.<span class="hljs-property">value</span>.<span class="hljs-title function_">toUpperCase</span>();
+    <span class="hljs-variable language_">self</span>.<span class="hljs-property">value</span> = <span class="hljs-variable language_">self</span>.<span class="hljs-property">value</span>.<span class="hljs-title function_">toUpperCase</span>();
   }, <span class="hljs-number">0</span>);
 }
 </code></pre><p>上面代码将代码放入<code>setTimeout</code>之中，就能使得它在浏览器接收到文本之后触发。</p><p>由于<code>setTimeout(f, 0)</code>实际上意味着，将任务放到浏览器最早可得的空闲时段执行，所以那些计算量大、耗时长的任务，常常会被放到几个小部分，分别放到<code>setTimeout(f, 0)</code>里面执行。</p><pre class="hljs"><code><span class="hljs-keyword">var</span> div = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;div&#x27;</span>)[<span class="hljs-number">0</span>];
